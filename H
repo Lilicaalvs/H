@@ -1,0 +1,37 @@
+# Projeto de Análise de Dados - Exemplo
+# Objetivo: analisar as notas de alunos em uma disciplina
+
+# Importando as bibliotecas necessárias
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Criando um conjunto de dados fictício
+dados = {
+    "Aluno": ["Ana", "Bruno", "Carla", "Diego", "Eduarda", "Felipe", "Giovana", "Henrique"],
+    "Nota": [7.5, 8.0, 6.0, 9.0, 5.5, 7.0, 8.5, 6.5]
+}
+
+# Transformando em DataFrame
+df = pd.DataFrame(dados)
+
+# Exibindo os dados
+print("📊 Conjunto de dados:")
+print(df)
+
+# Estatísticas básicas
+print("\n📈 Estatísticas das notas:")
+print(df["Nota"].describe())
+
+# Média da turma
+media = df["Nota"].mean()
+print(f"\nA média da turma é: {media:.2f}")
+
+# Plotando gráfico de barras
+plt.figure(figsize=(8,5))
+plt.bar(df["Aluno"], df["Nota"], color="skyblue")
+plt.axhline(y=media, color="red", linestyle="--", label=f"Média = {media:.2f}")
+plt.title("Notas dos Alunos")
+plt.xlabel("Aluno")
+plt.ylabel("Nota")
+plt.legend()
+plt.show()
